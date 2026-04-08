@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>100 Classic Books</title>
+<style>
+body { font-family: Arial, sans-serif; background: #f4f4f9; margin: 0; padding: 0; }
+header { background: #4a90e2; color: white; padding: 20px; text-align: center; font-size: 1.5em; }
+ul { list-style: none; padding: 0 10px; margin: 0; }
+li { background: #fff; margin: 5px 0; padding: 10px; border-radius: 5px; display: flex; align-items: center; }
+.book-info { margin-left: 10px; flex: 1; }
+.location { font-size: 0.85em; color: #555; }
+</style>
+</head>
+<body>
+
+<header>100 Classic Books Everyone Should Read</header>
+<ul id="bookList"></ul>
+
+<script>
+const books = [
+{title: "Pride and Prejudice", author: "Jane Austen", location: "Skokie Library - FIC AUS"},
+{title: "Moby-Dick", author: "Herman Melville", location: "Skokie Library - FIC MEL"},
+{title: "Hamlet", author: "William Shakespeare", location: "Skokie Library - FIC SHA"},
+{title: "Great Expectations", author: "Charles Dickens", location: "Skokie Library - FIC DIC"},
+{title: "War and Peace", author: "Leo Tolstoy", location: "Skokie Library - FIC TOL"},
+{title: "The Odyssey", author: "Homer", location: "Skokie Library - FIC HOM"},
+{title: "Crime and Punishment", author: "Fyodor Dostoevsky", location: "Skokie Library - FIC DOS"},
+{title: "The Divine Comedy", author: "Dante Alighieri", location: "Skokie Library - FIC DAN"},
+{title: "Jane Eyre", author: "Charlotte Brontë", location: "Skokie Library - FIC BRO"},
+{title: "The Iliad", author: "Homer", location: "Skokie Library - FIC HOM"},
+{title: "Wuthering Heights", author: "Emily Brontë", location: "Skokie Library - FIC BRO"},
+{title: "The Catcher in the Rye", author: "J.D. Salinger", location: "Skokie Library - FIC SAL"},
+{title: "Les Misérables", author: "Victor Hugo", location: "Skokie Library - FIC HUG"},
+{title: "Anna Karenina", author: "Leo Tolstoy", location: "Skokie Library - FIC TOL"},
+{title: "Don Quixote", author: "Miguel de Cervantes", location: "Skokie Library - FIC CERV"},
+{title: "Madame Bovary", author: "Gustave Flaubert", location: "Skokie Library - FIC FLA"},
+{title: "Frankenstein", author: "Mary Shelley", location: "Skokie Library - FIC SHE"},
+{title: "The Brothers Karamazov", author: "Fyodor Dostoevsky", location: "Skokie Library - FIC DOS"},
+{title: "Dracula", author: "Bram Stoker", location: "Skokie Library - FIC STO"},
+{title: "A Tale of Two Cities", author: "Charles Dickens", location: "Skokie Library - FIC DIC"},
+{title: "The Picture of Dorian Gray", author: "Oscar Wilde", location: "Skokie Library - FIC WIL"},
+{title: "Ulysses", author: "James Joyce", location: "Skokie Library - FIC JOY"},
+{title: "The Sound and the Fury", author: "William Faulkner", location: "Skokie Library - FIC FAU"},
+{title: "Heart of Darkness", author: "Joseph Conrad", location: "Skokie Library - FIC CON"},
+{title: "The Grapes of Wrath", author: "John Steinbeck", location: "Skokie Library - FIC STE"},
+{title: "Lolita", author: "Vladimir Nabokov", location: "Skokie Library - FIC NAB"},
+{title: "Of Mice and Men", author: "John Steinbeck", location: "Skokie Library - FIC STE"},
+{title: "The Hobbit", author: "J.R.R. Tolkien", location: "Skokie Library - FIC TOL"},
+{title: "Fahrenheit 451", author: "Ray Bradbury", location: "Skokie Library - FIC BRA"},
+{title: "Brave New World", author: "Aldous Huxley", location: "Skokie Library - FIC HUX"},
+{title: "The Old Man and the Sea", author: "Ernest Hemingway", location: "Skokie Library - FIC HEM"},
+{title: "Catch-22", author: "Joseph Heller", location: "Skokie Library - FIC HEL"},
+{title: "The Scarlet Letter", author: "Nathaniel Hawthorne", location: "Skokie Library - FIC HAW"},
+{title: "Slaughterhouse-Five", author: "Kurt Vonnegut", location: "Skokie Library - FIC VON"},
+{title: "One Hundred Years of Solitude", author: "Gabriel García Márquez", location: "Skokie Library - FIC MAR"},
+{title: "Alice's Adventures in Wonderland", author: "Lewis Carroll", location: "Skokie Library - FIC CAR"},
+{title: "Gulliver's Travels", author: "Jonathan Swift", location: "Skokie Library - FIC SWI"},
+{title: "The Metamorphosis", author: "Franz Kafka", location: "Skokie Library - FIC KAF"},
+{title: "Treasure Island", author: "Robert Louis Stevenson", location: "Skokie Library - FIC STE"},
+{title: "The Trial", author: "Franz Kafka", location: "Skokie Library - FIC KAF"},
+{title: "Robinson Crusoe", author: "Daniel Defoe", location: "Skokie Library - FIC DEF"},
+{title: "Macbeth", author: "William Shakespeare", location: "Skokie Library - FIC SHA"},
+{title: "King Lear", author: "William Shakespeare", location: "Skokie Library - FIC SHA"},
+{title: "Othello", author: "William Shakespeare", location: "Skokie Library - FIC SHA"},
+{title: "A Midsummer Night's Dream", author: "William Shakespeare", location: "Skokie Library - FIC SHA"},
+{title: "The Adventures of Huckleberry Finn", author: "Mark Twain", location: "Skokie Library - FIC TWA"},
+{title: "The Adventures of Tom Sawyer", author: "Mark Twain", location: "Skokie Library - FIC TWA"},
+{title: "Treasure Island", author: "Robert Louis Stevenson", location: "Skokie Library - FIC STE"},
+{title: "Ivanhoe", author: "Sir Walter Scott", location: "Skokie Library - FIC SCO"},
+{title: "The Count of Monte Cristo", author: "Alexandre Dumas", location: "Skokie Library - FIC DUM"},
+{title: "The Three Musketeers", author: "Alexandre Dumas", location: "Skokie Library - FIC DUM"},
+{title: "Rebecca", author: "Daphne du Maurier", location: "Skokie Library - FIC DUM"},
+{title: "Winnie-the-Pooh", author: "A.A. Milne", location: "Skokie Library - FIC MIL"},
+{title: "The Secret Garden", author: "Frances Hodgson Burnett", location: "Skokie Library - FIC BUR"},
+{title: "Peter Pan", author: "J.M. Barrie", location: "Skokie Library - FIC BAR"},
+{title: "The Wind in the Willows", author: "Kenneth Grahame", location: "Skokie Library - FIC GRA"},
+{title: "The Jungle Book", author: "Rudyard Kipling", location: "Skokie Library - FIC KIP"},
+{title: "Little Women", author: "Louisa May Alcott", location: "Skokie Library - FIC ALC"},
+{title: "Sense and Sensibility", author: "Jane Austen", location: "Skokie Library - FIC AUS"},
+{title: "Emma", author: "Jane Austen", location: "Skokie Library - FIC AUS"},
+{title: "Persuasion", author: "Jane Austen", location: "Skokie Library - FIC AUS"},
+{title: "Northanger Abbey", author: "Jane Austen", location: "Skokie Library - FIC AUS"},
+{title: "David Copperfield", author: "Charles Dickens", location: "Skokie Library - FIC DIC"},
+{title: "Oliver Twist", author: "Charles Dickens", location: "Skokie Library - FIC DIC"},
+{title: "Bleak House", author: "Charles Dickens", location: "Skokie Library - FIC DIC"},
+{title: "Great Gatsby", author: "F. Scott Fitzgerald", location: "Skokie Library - FIC FIT"},
+{title: "Tender Is the Night", author: "F. Scott Fitzgerald", location: "Skokie Library - FIC FIT"},
+{title: "The Trial", author: "Franz Kafka", location: "Skokie Library - FIC KAF"},
+{title: "Metamorphosis", author: "Franz Kafka", location: "Skokie Library - FIC KAF"},
+{title: "The Magic Mountain", author: "Thomas Mann", location: "Skokie Library - FIC MAN"},
+{title: "Buddenbrooks", author: "Thomas Mann", location: "Skokie Library - FIC MAN"},
+{title: "Faust", author: "Johann Wolfgang von Goethe", location: "Skokie Library - FIC GOE"},
+{title: "The Sorrows of Young Werther", author: "Johann Wolfgang von Goethe", location: "Skokie Library - FIC GOE"},
+{title: "Madame Bovary", author: "Gustave Flaubert", location: "Skokie Library - FIC FLA"},
+{title: "Sentimental Education", author: "Gustave Flaubert", location: "Skokie Library - FIC FLA"},
+{title: "Germinal", author: "Émile Zola", location: "Skokie Library - FIC ZOL"},
+{title: "Nana", author: "Émile Zola", location: "Skokie Library - FIC ZOL"},
+{title: "Thérèse Raquin", author: "Émile Zola", location: "Skokie Library - FIC ZOL"},
+{title: "Journey to the Center of the Earth", author: "Jules Verne", location: "Skokie Library - FIC VER"},
+{title: "Twenty Thousand Leagues Under the Sea", author: "Jules Verne", location: "Skokie Library - FIC VER"},
+{title: "Around the World in Eighty Days", author: "Jules Verne", location: "Skokie Library - FIC VER"},
+{title: "Robinson Crusoe", author: "Daniel Defoe", location: "Skokie Library - FIC DEF"},
+{title: "Gulliver’s Travels", author: "Jonathan Swift", location: "Skokie Library - FIC SWI"},
+{title: "The Importance of Being Earnest", author: "Oscar Wilde", location: "Skokie Library - FIC WIL"},
+{title: "The Picture of Dorian Gray", author: "Oscar Wilde", location: "Skokie Library - FIC WIL"},
+{title: "Candide", author: "Voltaire", location: "Skokie Library - FIC VOL"},
+{title: "Micromegas", author: "Voltaire", location: "Skokie Library - FIC VOL"},
+{title: "Rob Roy", author: "Sir Walter Scott", location: "Skokie Library - FIC SCO"},
+{title: "The Bride of Lammermoor", author: "Sir Walter Scott", location: "Skokie Library - FIC SCO"},
+{title: "Ivanhoe", author: "Sir Walter Scott", location: "Skokie Library - FIC SCO"},
+{title: "Treasure Island", author: "Robert Louis Stevenson", location: "Skokie Library - FIC STE"},
+{title: "Kidnapped", author: "Robert Louis Stevenson", location: "Skokie Library - FIC STE"},
+{title: "A Christmas Carol", author: "Charles Dickens", location: "Skokie Library - FIC DIC"},
+{title: "The Legend of Sleepy Hollow", author: "Washington Irving", location: "Skokie Library - FIC IRV"},
+{title: "Rip Van Winkle", author: "Washington Irving", location: "Skokie Library - FIC IRV"},
+{title: "Beowulf", author: "Unknown", location: "Skokie Library - FIC BEO"},
+{title: "Paradise Lost", author: "John Milton", location: "Skokie Library - FIC MIL"},
+{title: "Paradise Regained", author: "John Milton", location: "Skokie Library - FIC MIL"},
+{title: "The Canterbury Tales", author: "Geoffrey Chaucer", location: "Skokie Library - FIC CHA"},
+{title: "Sir Gawain and the Green Knight", author: "Unknown", location: "Skokie Library - FIC SIR"},
+{title: "The Faerie Queene", author: "Edmund Spenser", location: "Skokie Library - FIC SPE"},
+{title: "Don Juan", author: "Lord Byron", location: "Skokie Library - FIC BYR"},
+{title: "Childe Harold's Pilgrimage", author: "Lord Byron", location: "Skokie Library - FIC BYR"},
+{title: "The Rime of the Ancient Mariner", author: "Samuel Taylor Coleridge", location: "Skokie Library - FIC COL"},
+{title: "Kubla Khan", author: "Samuel Taylor Coleridge", location: "Skokie Library - FIC COL"},
+{title: "Lyrical Ballads", author: "William Wordsworth & Samuel Taylor Coleridge", location: "Skokie Library - FIC WOR"},
+{title: "The Prelude", author: "William Wordsworth", location: "Skokie Library - FIC WOR"},
+{title: "Ode on a Grecian Urn", author: "John Keats", location: "Skokie Library - FIC KEA"},
+{title: "Endymion", author: "John Keats", location: "Skokie Library - FIC KEA"},
+{title: "Hyperion", author: "John Keats", location: "Skokie Library - FIC KEA"},
+{title: "Leaves of Grass", author: "Walt Whitman", location: "Skokie Library - FIC WHI"},
+{title: "Song of Myself", author: "Walt Whitman", location: "Skokie Library - FIC WHI"}
+];
+
+const list = document.getElementById("bookList");
+
+books.forEach((book, index) => {
+  const li = document.createElement("li");
+
+  const checkbox = document.createElement("input");
+  checkbox.type = "checkbox";
+  checkbox.id = `book${index}`;
+
+  const info = document.createElement("div");
+  info.className = "book-info";
+  info.innerHTML = `<strong>${book.title}</strong> by ${book.author} <div class="location">${book.location}</div>`;
+
+  li.appendChild(checkbox);
+  li.appendChild(info);
+  list.appendChild(li);
+
+  checkbox.addEventListener("change", () => {
+    localStorage.setItem(`book${index}`, checkbox.checked);
+  });
+
+  checkbox.checked = localStorage.getItem(`book${index}`) === "true";
+});
+</script>
+
+</body>
+</html>
